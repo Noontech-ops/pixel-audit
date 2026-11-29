@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixel Audit — Visual Weight Heatmap</title>
+  <meta name="description" content="Drop a screenshot, get a heatmap of visual weight and a balance score. See where your design's weight actually lives.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>pixel-<span>audit</span></h1>
+      <p>See where your design's visual weight actually lives</p>
+    </header>
+
+    <div class="drop-zone" id="drop-zone">
+      <div class="icon">&#9678;</div>
+      <div class="label">Drop an image or <strong>click to upload</strong></div>
+      <input type="file" id="file-input" accept="image/*" hidden>
+    </div>
+
+    <div class="sample-row">
+      <button class="sample-btn" id="sample-btn">Try with sample image</button>
+    </div>
+
+    <div class="results hidden" id="results">
+      <div class="canvases">
+        <div class="canvas-wrap">
+          <h3>Original</h3>
+          <canvas id="original-canvas"></canvas>
+        </div>
+        <div class="canvas-wrap">
+          <h3>Visual Weight</h3>
+          <canvas id="heatmap-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label>
+          Heatmap opacity
+          <input type="range" id="opacity-slider" min="0" max="1" step="0.05" value="0.6">
+        </label>
+        <label>
+          <input type="checkbox" id="grid-toggle"> Show grid
+        </label>
+      </div>
+
+      <div class="scale-bar">
+        <span>Low weight</span>
+        <div class="scale-gradient"></div>
+        <span>High weight</span>
+      </div>
+
+      <div class="stats-grid" style="margin-top: 1rem;">
+        <div class="stat-card">
+          <div class="stat-label">Horizontal Balance</div>
+          <div class="stat-value" id="h-balance">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Vertical Balance</div>
+          <div class="stat-value" id="v-balance">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Balance</div>
+          <div class="stat-value" id="overall-score">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Grade</div>
+          <div class="stat-value"><span class="grade" id="grade">—</span></div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-chip">
+          <div class="chip-label">Heaviest quadrant</div>
+          <div class="chip-value" id="heaviest">—</div>
+        </div>
+        <div class="detail-chip">
+          <div class="chip-label">Lightest area</div>
+          <div class="chip-value" id="lightest">—</div>
+        </div>
+        <div class="detail-chip">
+          <div class="chip-label">Center of mass</div>
+          <div class="chip-value" id="center-of-mass">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
