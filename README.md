@@ -23,6 +23,10 @@ Open `index.html` in a browser. No build step, no dependencies, no server needed
 - Hit "Try with sample image" to see it in action
 - Adjust heatmap opacity and toggle the grid
 
+## Live
+
+[Try it here](https://noontech-ops.github.io/pixel-audit/)
+
 ## License
 
 MIT
